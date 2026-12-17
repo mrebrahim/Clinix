@@ -181,6 +181,16 @@ form .btn:disabled{opacity:.6;transform:none}
   border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;
   box-shadow:0 6px 20px -4px rgba(0,0,0,.45);transition:transform .15s}
 .bubble:hover{transform:scale(1.08)}
+.plans{margin-top:18px}
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan .price{font-size:1.75rem;font-weight:700;color:var(--ink);line-height:1.2}
+.plan .price small{font-size:.85rem;color:var(--ink-soft);font-weight:400}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:.95rem;color:var(--ink-soft)}
+.plan li{display:flex;gap:8px}
+.plan li::before{content:"✓";color:var(--brand);font-weight:700}
+.plan.hot{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.plan .tag{align-self:flex-start;font-size:.75rem;font-weight:600;color:var(--brand-ink);background:var(--brand);padding:2px 10px;border-radius:999px}
+.plan .btn{margin-top:auto}
 footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-soft)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -201,10 +211,10 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
       <div class="player-ph"><div class="play">▶</div><small>شغّل الفيديو — الصوت مهم</small></div>
     </div>
     <div class="after-video">
-      <a class="btn wa" href="#apply">تواصل معنا الآن</a>
-      <a class="btn btn-o" href="#works">شاهد أعمالنا</a>
-      <p class="micro">بنرد على واتساب في نفس اليوم · من غير التزام · من غير مكالمة مبيعات</p>
-      <p class="micro"><a class="linky" href="#apply">أو سيب بياناتك واحنا نكلمك ↓</a></p>
+      <a class="btn wa" href="#apply">احجز زيارة مجانية لعيادتك</a>
+      <a class="btn btn-o" href="#pricing">شوف الباقات والأسعار</a>
+      <p class="micro">٢٠ دقيقة في عيادتك · مجانًا · من غير التزام · من غير مكالمة مبيعات</p>
+      <p class="micro"><a class="linky" href="#works">أو شوف شغلنا الأول ↓</a></p>
     </div>
     <div class="trustbar">
       <div><b>ساعتان</b>وقتك في الشهر كله</div>
@@ -321,9 +331,9 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
 
 <section class="lazy">
   <div class="wrap">
-    <span class="eyebrow">اللي بتاخده في الباقة الشهرية</span>
+    <span class="eyebrow">الخدمات</span>
     <h2>حاجة واحدة ومسؤول واحد</h2>
-    <p class="lede" style="max-width:640px;margin-bottom:22px">مش خدمات متفرقة تجري وراها من تلات شركات.</p>
+    <p class="lede" style="max-width:640px;margin-bottom:22px">مش خدمات متفرقة تجري وراها من تلات شركات. كل باقة فيها جزء من دول حسب اللي عيادتك محتاجاه.</p>
     <ul class="stack">
       <li><span class="tick">✓</span><div><b>ريلز احترافية</b> — تصوير في استوديو بوند، سكريبت مكتوب، ومدرّب بيظبّط ظهورك قدام الكاميرا.</div></li>
       <li><span class="tick">✓</span><div><b>مونتاج وتصميمات</b> — مونتاج سريع الإيقاع، سَبتايتل عربي، وتصميمات للبوستات والستوري.</div></li>
@@ -331,13 +341,45 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
       <li><span class="tick">✓</span><div><b>إعلانات ممولة (Media Buying)</b> — إدارة الحملات وتقرير شهري بالأرقام.</div></li>
       <li><span class="tick">✓</span><div><b>أوتوميشن الرد على الواتساب والصفحة</b> — رد فوري ٢٤/٧ وتحويل الاستفسار لحجز.</div></li>
       <li><span class="tick">✓</span><div><b>ظهور في جوجل ومابس</b> — تظهر لما حد يدوّر على تخصصك في منطقتك.</div></li>
-      <li class="gift"><span class="tick">★</span><div><b>هدية: موقع إلكتروني احترافي</b> — يعرض خدماتك، والمريض يحجز منه مباشرة.</div></li>
-      <li class="gift"><span class="tick">★</span><div><b>هدية: سيستم إدارة العيادة بالذكاء الاصطناعي</b> — على رقم واتساب عيادتك، بيمنع تضارب المواعيد.</div></li>
     </ul>
-    <div class="center" style="margin-top:28px">
-      <a class="btn wa" href="#apply">تواصل معنا الآن</a>
-      <p class="micro">مش هنطلب منك تشترك من الصفحة دي.</p>
+
+    <h2 id="pricing" style="margin-top:44px">الباقات الشهرية</h2>
+    <p class="lede" style="max-width:640px">الأسعار واضحة من الأول عشان وقتك ووقتنا. في الزيارة بنقولك أنهي باقة تناسب عيادتك.</p>
+    <div class="grid g3 plans">
+      <div class="card plan">
+        <h3>باقة المحتوى</h3>
+        <div class="price">10,000 <small>ج.م في الشهر</small></div>
+        <ul>
+          <li>10 ريلز: سكريبت وتصوير ومونتاج</li>
+          <li>8 تصميمات</li>
+        </ul>
+        <a class="btn btn-o wa" href="#apply">احجز زيارة</a>
+      </div>
+      <div class="card plan hot">
+        <span class="tag">الأكثر طلبًا</span>
+        <h3>باقة المحتوى والإعلانات</h3>
+        <div class="price">15,000 <small>ج.م في الشهر</small></div>
+        <ul>
+          <li>12 ريلز: سكريبت وتصوير ومونتاج</li>
+          <li>8 تصميمات</li>
+          <li>إعلانات ممولة بـ 5,000 ج.م لمدة 10 أيام</li>
+        </ul>
+        <a class="btn wa" href="#apply">احجز زيارة</a>
+      </div>
+      <div class="card plan">
+        <h3>باقة العيادة الكاملة</h3>
+        <div class="price">18,000 <small>ج.م في الشهر</small></div>
+        <ul>
+          <li>12 ريلز: سكريبت وتصوير ومونتاج</li>
+          <li>8 تصميمات</li>
+          <li>إعلانات ممولة بـ 5,000 ج.م لمدة 10 أيام</li>
+          <li>سيستم رد على الواتساب وحجز أوتوماتيك بلوحة تحكم</li>
+          <li>ويب سايت مجاني لعيادتك</li>
+        </ul>
+        <a class="btn btn-o wa" href="#apply">احجز زيارة</a>
+      </div>
     </div>
+    <p class="note">الدفع ٥٠٪ عند التعاقد و٥٠٪ في نص المدة، بعقد وفاتورة. مش هنطلب منك تدفع أي حاجة من الصفحة دي.</p>
   </div>
 </section>
 
@@ -355,16 +397,16 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
     <details><summary>البوت هيكلّم مرضايا زي الروبوت؟</summary>
       <p>لأ. بيرد بشكل طبيعي وبلهجة عادية، وبيتدرّب على معلومات عيادتك إنت بالذات. ومبيأكّدش أي حجز إلا لما إنت أو السكرتيرة توافقوا. ولو حبيت تمسك المحادثة بنفسك، بتوقفه بضغطة.</p></details>
     <details><summary>هبدأ إزاي؟ ولازم أدفع دلوقتي؟</summary>
-      <p>لأ. أول خطوة مكالمة قصيرة نفهم فيها تخصصك وحجم عيادتك، ونقولك بالظبط إيه اللي ينفع يتعمل معاك وإيه اللي مش ينفع. وبعدها إنت اللي تقرر.</p></details>
+      <p>لأ. أول خطوة زيارة ٢٠ دقيقة في عيادتك، مجانًا. بنيجي ومعانا مراجعة لصفحتك، ونقولك بالظبط إيه اللي ينفع يتعمل معاك وإيه اللي مش ينفع. وبعدها إنت اللي تقرر.</p></details>
   </div>
 </section>
 
 <section class="final lazy" id="apply">
   <div class="wrap center">
     <span class="eyebrow">جاهز تبدأ؟</span>
-    <h2>خطوة واحدة وهنكلمك</h2>
+    <h2>احجز زيارة مجانية لعيادتك</h2>
     <p class="lede" style="max-width:540px;margin-inline:auto">
-      دقيقة واحدة بس، وهنفتحلك واتساب على طول برسالة جاهزة. بنرد في نفس اليوم، ومن غير مكالمة مبيعات.
+      سجّل بياناتك في دقيقة، وبعدها اختار الميعاد اللي يناسبك. إبراهيم خليل هيجيلك العيادة ٢٠ دقيقة ومعاه مراجعة لصفحتك. مجانًا ومن غير التزام.
     </p>
 
     <form id="lead">
@@ -388,14 +430,20 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
         <option>علاج طبيعي</option><option>تغذية وتخسيس</option><option>تخصص تاني</option>
       </select>
 
+      <p class="flabel"><label for="area">مكان العيادة</label></p>
+      <select id="area" required>
+        <option value="">اختار المكان</option>
+        <option>القاهرة</option><option>الجيزة</option><option>خارج القاهرة والجيزة</option>
+      </select>
+
       <p class="flabel"><label for="phone">رقم الواتساب</label></p>
       <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required>
 
       <p class="flabel"><label for="page">لينك صفحة العيادة <span>اختياري</span></label></p>
       <input type="text" id="page" placeholder="فيسبوك أو انستجرام">
-      <button class="btn" type="submit">كمّل وكلمنا على واتساب</button>
+      <button class="btn" type="submit">كمّل واختار ميعاد الزيارة</button>
     </form>
-    <p class="micro" id="formnote">بنرد في نفس اليوم · بياناتك مش بتتشارك مع حد</p>
+    <p class="micro" id="formnote">الزيارات في القاهرة والجيزة · بياناتك مش بتتشارك مع حد</p>
 
     <div id="nope" hidden>
       <h3 style="margin-bottom:6px">إحنا شغالين مع العيادات بس</h3>
@@ -411,13 +459,14 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
 </div></footer>
 
 <a class="bubble wa" href="#apply" aria-label="تواصل على واتساب"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.99 1.37-.53.05-1.02.24-3.45-.72-2.9-1.14-4.74-4.1-4.88-4.29-.14-.19-1.16-1.55-1.16-2.95s.73-2.09.99-2.38c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.29.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.28.14.47.21.54.33.07.11.07.66-.18 1.35z"/></svg></a>
-<div class="sticky"><a class="btn wa" href="#apply">تواصل معنا الآن</a><a class="btn btn2" href="#apply">سيب بياناتك</a></div>
+<div class="sticky"><a class="btn wa" href="#apply">احجز زيارة مجانية</a><a class="btn btn2" href="#pricing">الأسعار</a></div>
 
 <script>
 // ⚠️ غيّر الرقم لرقم واتساب بوند (صيغة دولية من غير + ولا مسافات)
 var BOND_WHATSAPP="201050858831";
-// ⚠️ لينك الـ Web App بتاع Apps Script. سيبه فاضي = الفورم هيشتغل بس من غير حفظ في الشيت.
-var SHEET_ENDPOINT="";
+// السيرفر اللي بيستقبل الليد: بيبعت حدث Lead لميتا (Conversions API) وبيحوّل البيانات لـ n8n.
+// الكود في api/lead.js، والتوكن ولينك n8n متخزنين في إعدادات Vercel مش هنا.
+var SHEET_ENDPOINT="https://clinix-red.vercel.app/api/lead";
 
 /* 1) صفوف الفيديو: مبتتبنيش غير لما الصف يقرّب من الشاشة.
       يعني لو الزائر مقراش لتحت، صفر صور اتحمّلت. */
@@ -514,7 +563,9 @@ function track(name,params){
   p.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" ") play(); });
 })();
 
-/* 5) الفورم → حفظ ثم صفحة الشكر */
+function cookie(n){ var m=document.cookie.match("(?:^|; )"+n+"=([^;]*)"); return m?decodeURIComponent(m[1]):""; }
+
+/* 5) الفورم → حفظ ثم صفحة حجز الميعاد */
 document.getElementById("lead").addEventListener("submit",function(e){
   e.preventDefault();
   var role=document.getElementById("role").value;
@@ -532,9 +583,21 @@ document.getElementById("lead").addEventListener("submit",function(e){
   var d={role:role,
          name:document.getElementById("name").value.trim(),
          spec:document.getElementById("spec").value,
+         area:document.getElementById("area").value,
          phone:document.getElementById("phone").value.trim(),
          page:document.getElementById("page").value.trim(),
-         src:src, ref:document.referrer||"", ua:navigator.userAgent};
+         src:src, ref:document.referrer||"", ua:navigator.userAgent,
+         url:location.href, ts:new Date().toISOString(),
+         event:"Lead",
+         // نفس الرقم بيتبعت من المتصفح ومن السيرفر عشان ميتا تحسبهم حدث واحد
+         event_id:"lead_"+Date.now()+"_"+Math.random().toString(36).slice(2,10),
+         fbp:cookie("_fbp"), fbc:cookie("_fbc")};
+  // لو الزائر جاي من إعلان وكوكي الضغطة لسه ما اتكتبتش، بنبنيها من اللينك
+  if(!d.fbc){ try{ var fc=new URLSearchParams(location.search).get("fbclid");
+    if(fc) d.fbc="fb.1."+Date.now()+"."+fc; }catch(_){} }
+  // بيانات الإعلان (utm و fbclid) عشان تعرف الليد جه من أنهي إعلان
+  try{ new URLSearchParams(location.search).forEach(function(v,k){
+    if(/^(utm_|fbclid|ttclid|gclid)/.test(k)) d[k]=v; }); }catch(_){}
 
   var btn=e.target.querySelector("button");
   btn.disabled=true; btn.textContent="ثانية واحدة…";
@@ -549,7 +612,7 @@ document.getElementById("lead").addEventListener("submit",function(e){
   }
 
   try{ sessionStorage.setItem("bond_lead",JSON.stringify(d)); }catch(_){}
-  location.href="thank-you.html";
+  location.href="book.html";
 });
 
 /* 4) الويب فونت بيتحمّل بعد ما الصفحة تخلص رسم — النص بيظهر فورًا بخط النظام */
