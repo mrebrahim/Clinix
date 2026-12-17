@@ -430,11 +430,17 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
         <option>علاج طبيعي</option><option>تغذية وتخسيس</option><option>تخصص تاني</option>
       </select>
 
+      <p class="flabel"><label for="clinic">اسم العيادة أو المركز</label></p>
+      <input type="text" id="clinic" placeholder="مثلاً: عيادات النور التخصصية" required>
+
       <p class="flabel"><label for="area">مكان العيادة</label></p>
       <select id="area" required>
         <option value="">اختار المكان</option>
         <option>القاهرة</option><option>الجيزة</option><option>خارج القاهرة والجيزة</option>
       </select>
+
+      <p class="flabel"><label for="district">الحي أو المنطقة</label></p>
+      <input type="text" id="district" placeholder="مثلاً: مدينة نصر، فيصل، شبرا الخيمة" required>
 
       <p class="flabel"><label for="phone">رقم الواتساب</label></p>
       <input type="tel" id="phone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel" required>
@@ -583,7 +589,9 @@ document.getElementById("lead").addEventListener("submit",function(e){
   var d={role:role,
          name:document.getElementById("name").value.trim(),
          spec:document.getElementById("spec").value,
+         clinic:document.getElementById("clinic").value.trim(),
          area:document.getElementById("area").value,
+         district:document.getElementById("district").value.trim(),
          phone:document.getElementById("phone").value.trim(),
          page:document.getElementById("page").value.trim(),
          src:src, ref:document.referrer||"", ua:navigator.userAgent,
