@@ -1,22 +1,23 @@
+// Cloudflare Pages Function — بيشتغل على /api/lead
 // بيستقبل الليد من الفورم (index.html) والحجز (book.html):
 //   1) بيبعت الحدث لميتا عن طريق Conversions API
 //   2) بيحوّل البيانات لـ n8n
-// الإعدادات في Vercel → Settings → Environment Variables:
-//   META_CAPI_TOKEN        توكن الـ Conversions API (من Events Manager)
-//   N8N_WEBHOOK_URL        لينك الـ Webhook بتاع n8n (Production URL)
+// الإعدادات في Cloudflare → المشروع → Settings → Variables and Secrets:
+//   META_CAPI_TOKEN        (Secret) توكن الـ Conversions API من Events Manager
+//   N8N_WEBHOOK_URL        (Secret) لينك الـ Webhook بتاع n8n (Production URL)
 //   META_TEST_EVENT_CODE   اختياري: كود الاختبار من Events Manager → Test events
 //   META_PIXEL_ID          اختياري: لو فاضي بيستخدم بيكسل bond
-const crypto = require("crypto");
 
-const PIXEL_ID = process.env.META_PIXEL_ID || "2530287744123204";
-const ALLOWED_ORIGINS = [
-  "https://bond.digitalsolutionegy.com",
-  "https://clinix-red.vercel.app",
-];
+const DEFAULT_PIXEL_ID = "2530287744123204";
+const EXTRA_ORIGINS = ["https://bond.digitalsolutionegy.com"];
 const ALLOWED_EVENTS = ["Lead", "Schedule"];
 
-const sha = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
+
+async function sha(v) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(v)));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 // 01xxxxxxxxx → 201xxxxxxxxx (ميتا عايزة الرقم بكود الدولة ومن غير + ولا أصفار)
 function normPhone(raw) {
@@ -30,46 +31,44 @@ function normPhone(raw) {
   return p;
 }
 
-function post(url, payload, ms) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
+function post(url, payload) {
   return fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
-    signal: ctl.signal,
-  }).finally(() => clearTimeout(t));
+    signal: AbortSignal.timeout(6000),
+  });
 }
 
-module.exports = async (req, res) => {
-  const origin = req.headers.origin || "";
-  if (ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-  }
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return res.status(405).json({ ok: false });
-  if (origin && !ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ ok: false });
+function json(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
 
-  // الفورم بيبعت JSON كنص (text/plain) عشان sendBeacon يشتغل من غير preflight
-  let d = req.body;
-  if (typeof d === "string") {
-    try { d = JSON.parse(d); } catch (_) { d = null; }
-  }
-  if (!d || typeof d !== "object") return res.status(400).json({ ok: false });
+export async function onRequestPost({ request, env }) {
+  // الطلب لازم ييجي من نفس الموقع (أو من دومين بوند)
+  const origin = request.headers.get("Origin") || "";
+  const self = new URL(request.url).origin;
+  if (origin && origin !== self && !EXTRA_ORIGINS.includes(origin)) return json(403, { ok: false });
+
+  // الفورم بيبعت JSON كنص (text/plain) عن طريق sendBeacon
+  let d = null;
+  try { d = JSON.parse(clip(await request.text(), 20000)); } catch (_) {}
+  if (!d || typeof d !== "object") return json(400, { ok: false });
 
   const phone = normPhone(d.phone);
-  if (phone.length < 10 || phone.length > 15) return res.status(400).json({ ok: false });
+  if (phone.length < 10 || phone.length > 15) return json(400, { ok: false });
   const eventName = ALLOWED_EVENTS.includes(d.event) ? d.event : "Lead";
   const eventId = clip(d.event_id, 80) || eventName.toLowerCase() + "_" + Date.now();
-  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  const ua = clip(req.headers["user-agent"], 500);
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const ua = clip(request.headers.get("User-Agent"), 500);
 
-  const user_data = { ph: [sha(phone)], external_id: [sha(phone)], country: [sha("eg")] };
+  const hashed = await sha(phone);
+  const user_data = { ph: [hashed], external_id: [hashed], country: [await sha("eg")] };
   const first = clip(d.name, 100).trim().split(/\s+/)[0];
-  if (first) user_data.fn = [sha(first.toLowerCase())];
+  if (first) user_data.fn = [await sha(first.toLowerCase())];
   if (ip) user_data.client_ip_address = ip;
   if (ua) user_data.client_user_agent = ua;
   if (/^fb\.\d\.\d+\./.test(d.fbp || "")) user_data.fbp = clip(d.fbp, 200);
@@ -78,8 +77,7 @@ module.exports = async (req, res) => {
   const jobs = { capi: "skipped", n8n: "skipped" };
   const work = [];
 
-  const token = process.env.META_CAPI_TOKEN;
-  if (token) {
+  if (env.META_CAPI_TOKEN) {
     const body = {
       data: [{
         event_name: eventName,
@@ -90,11 +88,12 @@ module.exports = async (req, res) => {
         user_data,
         custom_data: { specialty: clip(d.spec, 60), area: clip(d.area, 60), role: clip(d.role, 20) },
       }],
-      access_token: token,
+      access_token: env.META_CAPI_TOKEN,
     };
-    if (process.env.META_TEST_EVENT_CODE) body.test_event_code = process.env.META_TEST_EVENT_CODE;
+    if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+    const pixel = env.META_PIXEL_ID || DEFAULT_PIXEL_ID;
     work.push(
-      post("https://graph.facebook.com/" + PIXEL_ID + "/events", body, 6000)
+      post("https://graph.facebook.com/" + pixel + "/events", body)
         .then(async (r) => {
           jobs.capi = r.ok ? "sent" : "error_" + r.status;
           if (!r.ok) console.error("CAPI", r.status, clip(await r.text(), 500));
@@ -103,24 +102,28 @@ module.exports = async (req, res) => {
     );
   }
 
-  const hook = process.env.N8N_WEBHOOK_URL;
-  if (hook) {
+  if (env.N8N_WEBHOOK_URL) {
     const lead = {
       event: eventName, event_id: eventId,
       name: clip(d.name, 100), phone, phone_raw: clip(d.phone, 30),
       role: clip(d.role, 20), spec: clip(d.spec, 60), area: clip(d.area, 60), page: clip(d.page, 300),
       src: clip(d.src, 30), ref: clip(d.ref, 500), url: clip(d.url, 1000), ts: clip(d.ts, 40),
     };
-    Object.keys(d).forEach((k) => {
+    for (const k of Object.keys(d)) {
       if (/^(utm_[a-z]+|fbclid|ttclid|gclid)$/.test(k)) lead[k] = clip(d[k], 300);
-    });
+    }
     work.push(
-      post(hook, lead, 6000)
+      post(env.N8N_WEBHOOK_URL, lead)
         .then((r) => { jobs.n8n = r.ok ? "sent" : "error_" + r.status; })
         .catch((e) => { jobs.n8n = "failed"; console.error("n8n", e && e.name); })
     );
   }
 
   await Promise.all(work);
-  return res.status(200).json({ ok: true, capi: jobs.capi, n8n: jobs.n8n });
-};
+  return json(200, { ok: true, capi: jobs.capi, n8n: jobs.n8n });
+}
+
+// أي طريقة غير POST
+export function onRequest() {
+  return json(405, { ok: false });
+}

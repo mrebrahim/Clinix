@@ -465,8 +465,8 @@ footer.site{padding:30px 0;text-align:center;font-size:.85rem;color:var(--ink-so
 // ⚠️ غيّر الرقم لرقم واتساب بوند (صيغة دولية من غير + ولا مسافات)
 var BOND_WHATSAPP="201050858831";
 // السيرفر اللي بيستقبل الليد: بيبعت حدث Lead لميتا (Conversions API) وبيحوّل البيانات لـ n8n.
-// الكود في api/lead.js، والتوكن ولينك n8n متخزنين في إعدادات Vercel مش هنا.
-var SHEET_ENDPOINT="https://clinix-red.vercel.app/api/lead";
+// الكود في functions/api/lead.js، والتوكن ولينك n8n متخزنين في إعدادات Cloudflare مش هنا.
+var SHEET_ENDPOINT="/api/lead";
 
 /* 1) صفوف الفيديو: مبتتبنيش غير لما الصف يقرّب من الشاشة.
       يعني لو الزائر مقراش لتحت، صفر صور اتحمّلت. */
