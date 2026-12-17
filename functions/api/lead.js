@@ -108,6 +108,8 @@ export async function onRequestPost({ request, env }) {
       name: clip(d.name, 100), phone, phone_raw: clip(d.phone, 30),
       role: clip(d.role, 20), spec: clip(d.spec, 60), area: clip(d.area, 60), page: clip(d.page, 300),
       src: clip(d.src, 30), ref: clip(d.ref, 500), url: clip(d.url, 1000), ts: clip(d.ts, 40),
+      // n8n بيرجّعهم مع أي حدث يبعته بعدين (زي Schedule من الإيجنت) عشان ميتا تربطه بنفس الضغطة
+      fbp: user_data.fbp || "", fbc: user_data.fbc || "",
     };
     for (const k of Object.keys(d)) {
       if (/^(utm_[a-z]+|fbclid|ttclid|gclid)$/.test(k)) lead[k] = clip(d[k], 300);

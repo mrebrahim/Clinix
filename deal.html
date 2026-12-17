@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>bond — لينك عميل جديد</title>
+<style>
+:root{
+  --font:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+  --bg:#0b1618;--surface:#122225;--surface-2:#182e32;--line:#23434a;
+  --ink:#f2f7f6;--ink-soft:#a6c0c0;--brand:#13c2a0;--brand-ink:#05201c;--accent:#ffc95c;
+  --radius:16px
+}
+html.f{--font:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+@media(prefers-color-scheme:light){:root{
+  --bg:#f5f9f9;--surface:#fff;--surface-2:#eaf4f3;--line:#d7e6e5;
+  --ink:#0b1618;--ink-soft:#4b6a6a;--brand:#0c9b80;--brand-ink:#fff;--accent:#b57d00}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{width:min(760px,92%);margin-inline:auto}
+.topbar{padding:18px 0;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+.logo span{color:var(--brand)}
+main{padding:34px 0 60px;text-align:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--brand) 32%,transparent);
+  padding:5px 14px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(1.45rem,5vw,2.1rem);line-height:1.3;margin-bottom:12px}
+h1 em{font-style:normal;color:var(--brand)}
+p{color:var(--ink-soft)}
+.lede{max-width:560px;margin:0 auto 22px;font-size:clamp(1rem,2.5vw,1.08rem)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.9rem;color:var(--ink-soft);margin-bottom:24px}
+.facts b{color:var(--ink)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+#cal{min-height:680px}
+.pad{padding:28px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);
+  color:var(--brand-ink);font-weight:700;font-size:1.02rem;padding:16px 30px;border-radius:12px;
+  text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-wa{background:#25D366;color:#fff}
+.micro{font-size:.86rem;margin-top:14px}
+.micro a{color:var(--ink-soft);text-underline-offset:3px}
+.ok{width:62px;height:62px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
+  display:grid;place-items:center;font-size:1.6rem;margin:0 auto 14px}
+[hidden]{display:none!important}
+</style>
+<style>
+main{text-align:start}
+form{display:grid;gap:8px;max-width:460px;margin:0 auto}
+label{font-size:.9rem;font-weight:600;margin-top:10px}
+label span{font-weight:400;color:var(--ink-soft);font-size:.82rem}
+input,select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem}
+form .btn{margin-top:14px;width:100%}
+#out{max-width:460px;margin:22px auto 0}
+#link{direction:ltr;text-align:left;font-size:.85rem;word-break:break-all}
+#err{color:#ff8a7a;max-width:460px;margin:14px auto 0}
+.row{display:flex;gap:8px;margin-top:12px}
+.row .btn{flex:1;padding:13px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="logo">bond<span>.</span></div></div>
+
+<main><div class="wrap">
+  <h1 style="text-align:center">لينك ترحيب لدكتور مضى</h1>
+  <p class="lede" style="text-align:center">الصفحة دي للفريق بس. لما الدكتور يفتح اللينك، بيتسجل عند ميتا إنه اشترى.</p>
+
+  <form id="f">
+    <label for="name">اسم الدكتور</label>
+    <input id="name" type="text" placeholder="أحمد محمود" required>
+
+    <label for="phone">رقم واتساب الدكتور <span>نفس الرقم اللي سجل بيه</span></label>
+    <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+
+    <label for="plan">الباقة</label>
+    <select id="plan" required>
+      <option value="">اختار الباقة</option>
+      <option value="content">باقة المحتوى — 10,000</option>
+      <option value="ads">باقة المحتوى والإعلانات — 15,000</option>
+      <option value="full">باقة العيادة الكاملة — 18,000</option>
+    </select>
+
+    <label for="value">المبلغ المتفق عليه <span>اختياري، لو مختلف عن سعر الباقة</span></label>
+    <input id="value" type="number" inputmode="numeric" min="0" placeholder="مثلاً 7000">
+
+    <label for="secret">كلمة السر</label>
+    <input id="secret" type="password" autocomplete="current-password" required>
+
+    <button class="btn" type="submit">اعمل اللينك</button>
+  </form>
+
+  <p id="err" hidden></p>
+
+  <div class="box pad" id="out" hidden>
+    <p style="color:var(--ink);margin-bottom:8px" id="sum"></p>
+    <p id="link"></p>
+    <div class="row">
+      <button class="btn" id="copy" type="button">انسخ اللينك</button>
+      <a class="btn btn-wa" id="send" href="#" target="_blank" rel="noopener">ابعته واتساب</a>
+    </div>
+  </div>
+</div></main>
+
+<script>
+document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=e.target.querySelector("button"), err=document.getElementById("err"), out=document.getElementById("out");
+  err.hidden=true; out.hidden=true; btn.disabled=true; btn.textContent="ثانية واحدة…";
+  var v=function(id){ return document.getElementById(id).value.trim(); };
+  fetch("/api/deal",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({action:"create",secret:v("secret"),name:v("name"),phone:v("phone"),plan:v("plan"),value:v("value")})})
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if(!j.ok){ err.textContent=j.error||"حصل خطأ، جرب تاني."; err.hidden=false; return; }
+    document.getElementById("sum").textContent=j.plan+" — "+Number(j.value).toLocaleString("en")+" ج.م";
+    document.getElementById("link").textContent=j.link;
+    var first=v("name").split(" ")[0];
+    var digits=v("phone").replace(/\D/g,""); if(digits.length===11&&digits.indexOf("01")===0) digits="2"+digits;
+    document.getElementById("send").href="https://wa.me/"+digits+"?text="+encodeURIComponent(
+      "أهلاً بيك في بوند يا دكتور "+first+". ده لينك تأكيد اشتراكك والخطوات الجاية: "+j.link);
+    out.hidden=false;
+  })
+  .catch(function(){ err.textContent="السيرفر ما ردش. اتأكد إن الصفحة مفتوحة من دومين بوند على Cloudflare."; err.hidden=false; })
+  .then(function(){ btn.disabled=false; btn.textContent="اعمل اللينك"; });
+});
+document.getElementById("copy").addEventListener("click",function(){
+  var t=document.getElementById("link").textContent, b=this;
+  navigator.clipboard.writeText(t).then(function(){ b.textContent="اتنسخ ✓"; setTimeout(function(){ b.textContent="انسخ اللينك"; },1500); });
+});
+</script>
+</body>
+</html>
