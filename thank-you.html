@@ -129,8 +129,9 @@ document.getElementById("wabad").href=wa("أهلاً بوند، لينك الت�
   .then(function(r){ return r.json(); })
   .then(function(j){
     if(!j||!j.ok){ show("bad"); return; }
-    var firstName=(j.name||"").split(" ")[0];
-    if(firstName) document.getElementById("hello").textContent="أهلاً بيك في بوند يا دكتور "+firstName+".";
+    var p=String(j.name||"").trim().split(/\s+/);
+    while(p.length>1 && /^(mr|mrs|ms|dr|eng|prof|د|دكتور|دكتورة|أ|ا|استاذ|أستاذ|م)\.?$/i.test(p[0])) p.shift();
+    if(p[0]) document.getElementById("hello").textContent="أهلاً بيك في بوند يا دكتور "+p[0]+".";
     document.getElementById("planline").textContent="اشتراكك في "+j.plan+" اتأكد.";
     document.getElementById("wabtn").href=wa("أهلاً بوند، أنا د. "+(j.name||"")+" واشتركت في "+j.plan+". الأيام اللي تناسبني لجلسة التصوير: ");
     show("ok");

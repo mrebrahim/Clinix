@@ -2,6 +2,7 @@
 // بيستقبل الليد من الفورم (index.html) والحجز (book.html):
 //   1) بيبعت الحدث لميتا عن طريق Conversions API
 //   2) بيحوّل البيانات لـ n8n
+//   3) بيحفظ نسخة في قاعدة بيانات Cloudflare (D1، الـ binding اسمه DB) عشان مفيش ليد يضيع
 // الإعدادات في Cloudflare → المشروع → Settings → Variables and Secrets:
 //   META_CAPI_TOKEN        (Secret) توكن الـ Conversions API من Events Manager
 //   N8N_WEBHOOK_URL        (Secret) لينك الـ Webhook بتاع n8n (Production URL)
@@ -123,7 +124,24 @@ export async function onRequestPost({ request, env }) {
   }
 
   await Promise.all(work);
-  return json(200, { ok: true, capi: jobs.capi, n8n: jobs.n8n });
+
+  // النسخة المحفوظة: بتتكتب حتى لو ميتا أو n8n وقعوا
+  let saved = "skipped";
+  if (env.DB) {
+    const source = { src: clip(d.src, 30), ref: clip(d.ref, 500), url: clip(d.url, 1000) };
+    for (const k of Object.keys(d)) {
+      if (/^(utm_[a-z]+|fbclid|ttclid|gclid)$/.test(k)) source[k] = clip(d[k], 300);
+    }
+    try {
+      await env.DB.prepare(
+        "insert into leads (event, event_id, name, phone, role, spec, clinic, area, district, page, source, forwarded) values (?,?,?,?,?,?,?,?,?,?,?,?)"
+      ).bind(eventName, eventId, clip(d.name, 100), phone, clip(d.role, 20), clip(d.spec, 60), clip(d.clinic, 120),
+        clip(d.area, 60), clip(d.district, 80), clip(d.page, 300), JSON.stringify(source),
+        "capi:" + jobs.capi + " n8n:" + jobs.n8n).run();
+      saved = "yes";
+    } catch (e) { saved = "failed"; console.error("D1", e && e.message); }
+  }
+  return json(200, { ok: true, capi: jobs.capi, n8n: jobs.n8n, saved });
 }
 
 // أي طريقة غير POST
