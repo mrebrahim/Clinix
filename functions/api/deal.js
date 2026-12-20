@@ -9,9 +9,9 @@
 
 const DEFAULT_PIXEL_ID = "2530287744123204";
 const PLANS = {
-  content: { name: "باقة المحتوى", value: 10000 },
-  ads: { name: "باقة المحتوى والإعلانات", value: 15000 },
-  full: { name: "باقة العيادة الكاملة", value: 18000 },
+  content: { name: "باقة المحتوى", value: 10750 },
+  ads: { name: "باقة المحتوى والإعلانات", value: 15450 },
+  full: { name: "باقة العيادة الكاملة", value: 18650 },
 };
 const LINK_DAYS = 30; // اللينك بيفضل شغال المدة دي
 
